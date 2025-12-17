@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"             
+             x:Class="Converter.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Margin="20">
+
+
+            <VerticalStackLayout>
+                <Label Text="Дата курса:" />
+                <DatePicker x:Name="DatePicker"
+                            Date="{Binding CurrentTime}"
+                            Format="dd.MM.yyyy"
+                            MinimumDate="1992-07-01"
+                            MaximumDate="{x:Static sys:DateTime.Now}"/>
+
+                <Label Text="{Binding CurrentDateString}"
+                       FontSize="12"
+                       TextColor="Gray" />
+            </VerticalStackLayout>
+
+            <!-- Конвертация из -->
+            <VerticalStackLayout >
+                <Label Text="From:" />
+                <Grid ColumnDefinitions="*, Auto">
+                    <Picker Grid.Column="0"
+                            ItemsSource="{Binding Currencies}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding FromCurrency}" />
+
+                    <Entry Grid.Column="1"
+                           Placeholder="0"
+                           Keyboard="Numeric"
+                           Text="{Binding FromAmount, Mode=TwoWay}"
+                           WidthRequest="120" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Конвертация в -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="To:" />
+                <Grid ColumnDefinitions="*, Auto">
+                    <Picker Grid.Column="0"
+                            ItemsSource="{Binding Currencies}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding ToCurrency}" />
+
+                    <Entry Grid.Column="1"
+                           Placeholder="0"
+                           Keyboard="Numeric"
+                           Text="{Binding ToAmount, Mode=TwoWay}"
+                           WidthRequest="120" />
+                </Grid>
+            </VerticalStackLayout>
+
+
+            <!-- Состояние загрузки -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               HorizontalOptions="Center" />
+
+            <!-- Сообщения об ошибках -->
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                    />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
